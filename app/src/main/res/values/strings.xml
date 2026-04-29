@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DocScanner</string>
+    <string name="scan">Scan</string>
+    <string name="no_documents">No scans yet</string>
+    <string name="tap_to_scan">Tap the button below to scan a document</string>
+</resources>
