@@ -1,0 +1,86 @@
+[
+    {
+        "merged": "com.docscanner.app-debug-47:/layout_activity_review.xml.flat",
+        "source": "com.docscanner.app-main-49:/layout/activity_review.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/layout_item_document.xml.flat",
+        "source": "com.docscanner.app-main-49:/layout/item_document.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_scan_placeholder.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_scan_placeholder.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/layout_activity_main.xml.flat",
+        "source": "com.docscanner.app-main-49:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/layout_activity_camera.xml.flat",
+        "source": "com.docscanner.app-main-49:/layout/activity_camera.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_flash_off.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_flash_off.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_document_placeholder.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_document_placeholder.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_arrow_back.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_arrow_back.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/xml_file_paths.xml.flat",
+        "source": "com.docscanner.app-main-49:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_flash_on.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_flash_on.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_share.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_share.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.docscanner.app-main-49:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.docscanner.app-main-49:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_circle_button_bg.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/circle_button_bg.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_shutter_button_bg.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/shutter_button_bg.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_delete.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_delete.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_rotate.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_rotate.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_auto.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_auto.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_camera_shutter.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_camera_shutter.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/drawable_ic_camera.xml.flat",
+        "source": "com.docscanner.app-main-49:/drawable/ic_camera.xml"
+    },
+    {
+        "merged": "com.docscanner.app-debug-47:/menu_main_menu.xml.flat",
+        "source": "com.docscanner.app-main-49:/menu/main_menu.xml"
+    }
+]

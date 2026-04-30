@@ -5,8 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.ImageFormat
-import android.graphics.Matrix
-import android.graphics.PointF
 import android.graphics.Rect
 import android.graphics.YuvImage
 import android.os.Bundle
@@ -23,8 +21,8 @@ import com.docscanner.databinding.ActivityCameraBinding
 import com.docscanner.processor.DocumentDetector
 import com.docscanner.processor.ImageProcessor
 import com.docscanner.utils.BitmapUtils
+import com.docscanner.processor.Stitcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -41,12 +39,12 @@ class CameraActivity : AppCompatActivity() {
     private var imageCapture: ImageCapture? = null
     private var imageAnalyzer: ImageAnalysis? = null
     private var isFlashOn = false
-    private var isCapturing = false
-    private var autoCapturePending = false
 
-    // Detection state
-    private var detectionStableCount = 0
-    private val STABILITY_THRESHOLD = 12  // ~0.4s at 30fps
+    // Scanning state
+    private var isScanning = false
+    private val scannedFrames = mutableListOf<Bitmap>()
+    private var lastFrameTimestamp = 0L
+    private val frameIntervalMs = 500L // Collect a frame every 500ms during scan
 
     companion object {
         private const val TAG = "CameraActivity"
@@ -76,16 +74,71 @@ class CameraActivity : AppCompatActivity() {
         }
 
         binding.btnCapture.setOnClickListener {
-            if (!isCapturing) captureImage()
+            toggleScanning()
         }
 
-        binding.btnAutoCapture.setOnClickListener {
-            autoCapturePending = !autoCapturePending
-            binding.btnAutoCapture.alpha = if (autoCapturePending) 1.0f else 0.5f
-            if (autoCapturePending) {
-                Toast.makeText(this, "Auto-capture: Hold document steady", Toast.LENGTH_SHORT).show()
+        binding.btnAutoCapture.visibility = View.GONE // Disable auto-capture for stitching mode
+    }
+
+    private fun toggleScanning() {
+        if (!isScanning) {
+            startScanning()
+        } else {
+            stopScanningAndProcess()
+        }
+    }
+
+    private fun startScanning() {
+        isScanning = true
+        scannedFrames.clear()
+        // No ic_stop, use ic_camera_shutter or just change alpha/color
+        binding.btnCapture.alpha = 0.5f 
+        binding.tvStatus.text = "Scanning... Move slowly down the page"
+        binding.tvStatus.setTextColor(Color.YELLOW)
+    }
+
+    private fun stopScanningAndProcess() {
+        isScanning = false
+        binding.btnCapture.isEnabled = false
+        binding.btnCapture.alpha = 1.0f
+        binding.tvStatus.text = "Stitching frames..."
+        
+        if (scannedFrames.isEmpty()) {
+            resetUI()
+            Toast.makeText(this, "No frames collected", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        lifecycleScope.launch(Dispatchers.Default) {
+            try {
+                val stitchedBitmap = Stitcher.stitchVertically(scannedFrames)
+                val processedBitmap = ImageProcessor.autoEnhance(stitchedBitmap)
+                val docId = repository.saveDocument(processedBitmap)
+
+                withContext(Dispatchers.Main) {
+                    val intent = Intent(this@CameraActivity, ReviewActivity::class.java).apply {
+                        putExtra(ReviewActivity.EXTRA_DOCUMENT_ID, docId)
+                        putExtra(ReviewActivity.EXTRA_FROM_CAMERA, true)
+                    }
+                    startActivity(intent)
+                    resetUI()
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Stitching failed", e)
+                withContext(Dispatchers.Main) {
+                    resetUI()
+                    Toast.makeText(this@CameraActivity, "Stitching failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
             }
         }
+    }
+
+    private fun resetUI() {
+        binding.btnCapture.isEnabled = true
+        binding.btnCapture.setImageResource(R.drawable.ic_camera_shutter)
+        binding.tvStatus.text = "Point camera at a document"
+        binding.tvStatus.setTextColor(Color.WHITE)
+        scannedFrames.clear()
     }
 
     private fun startCamera() {
@@ -123,7 +176,7 @@ class CameraActivity : AppCompatActivity() {
                     preview, imageCapture, imageAnalyzer
                 )
                 // Enable auto-focus
-                val autoFocusPoint = MeteringPointFactory.getDefaultPointFactory()
+                val autoFocusPoint = binding.viewFinder.meteringPointFactory
                     .createPoint(0.5f, 0.5f)
                 val action = FocusMeteringAction.Builder(autoFocusPoint, FocusMeteringAction.FLAG_AF)
                     .setAutoCancelDuration(2, java.util.concurrent.TimeUnit.SECONDS)
@@ -142,23 +195,39 @@ class CameraActivity : AppCompatActivity() {
                 return
             }
             val rotatedBitmap = BitmapUtils.rotateBitmap(bitmap, imageProxy.imageInfo.rotationDegrees.toFloat())
-            val corners = DocumentDetector.detectDocument(rotatedBitmap)
-
-            runOnUiThread {
-                if (corners != null) {
-                    binding.overlayView.setCorners(corners, rotatedBitmap.width, rotatedBitmap.height)
-                    binding.tvStatus.text = "Document detected — hold steady"
-                    binding.tvStatus.setTextColor(Color.parseColor("#4CAF50"))
-                    detectionStableCount++
-
-                    if (autoCapturePending && detectionStableCount >= STABILITY_THRESHOLD && !isCapturing) {
-                        triggerAutoCapture()
+            
+            if (isScanning) {
+                val currentTime = System.currentTimeMillis()
+                if (currentTime - lastFrameTimestamp >= frameIntervalMs) {
+                    // Detect if there's content or just white space
+                    // For now, we collect everything if scanning is active
+                    // Ideally, we'd use DocumentDetector.detectDocument(rotatedBitmap) 
+                    // and check if it's "mostly empty" or "end of page"
+                    
+                    val corners = DocumentDetector.detectDocument(rotatedBitmap)
+                    if (corners != null) {
+                        // Crop/Perspective correct before adding to list for better stitching
+                        val corrected = ImageProcessor.perspectiveCorrect(rotatedBitmap, corners)
+                        scannedFrames.add(corrected)
+                        lastFrameTimestamp = currentTime
+                        
+                        runOnUiThread {
+                            binding.tvStatus.text = "Scanned ${scannedFrames.size} parts..."
+                        }
                     }
-                } else {
-                    binding.overlayView.clearOverlay()
-                    binding.tvStatus.text = "Point camera at a document"
-                    binding.tvStatus.setTextColor(Color.WHITE)
-                    detectionStableCount = 0
+                }
+            } else {
+                val corners = DocumentDetector.detectDocument(rotatedBitmap)
+                runOnUiThread {
+                    if (corners != null) {
+                        binding.overlayView.setCorners(corners, rotatedBitmap.width, rotatedBitmap.height)
+                        binding.tvStatus.text = "Document detected — Press capture to scan"
+                        binding.tvStatus.setTextColor(Color.parseColor("#4CAF50"))
+                    } else {
+                        binding.overlayView.clearOverlay()
+                        binding.tvStatus.text = "Point camera at a document"
+                        binding.tvStatus.setTextColor(Color.WHITE)
+                    }
                 }
             }
         } catch (e: Exception) {
@@ -168,111 +237,10 @@ class CameraActivity : AppCompatActivity() {
         }
     }
 
-    private fun triggerAutoCapture() {
-        autoCapturePending = false
-        runOnUiThread {
-            binding.btnAutoCapture.alpha = 0.5f
-            captureImage()
-        }
-    }
-
-    private fun captureImage() {
-        if (isCapturing) return
-        isCapturing = true
-        binding.btnCapture.isEnabled = false
-        binding.flashOverlay.visibility = View.VISIBLE
-
-        lifecycleScope.launch(Dispatchers.IO) {
-            delay(80)
-            withContext(Dispatchers.Main) { binding.flashOverlay.visibility = View.GONE }
-
-            val imageCapture = imageCapture ?: run {
-                isCapturing = false
-                return@launch
-            }
-
-            val outputOptions = ImageCapture.OutputFileOptions.Builder(
-                createTempFile("scan_", ".jpg", cacheDir)
-            ).build()
-
-            imageCapture.takePicture(
-                outputOptions,
-                ContextCompat.getMainExecutor(this@CameraActivity),
-                object : ImageCapture.OnImageSavedCallback {
-                    override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults) {
-                        val savedUri = outputFileResults.savedUri ?: return
-                        processCapturedImage(savedUri.path ?: return)
-                    }
-
-                    override fun onError(exception: ImageCaptureException) {
-                        Log.e(TAG, "Capture failed", exception)
-                        isCapturing = false
-                        binding.btnCapture.isEnabled = true
-                        Toast.makeText(this@CameraActivity, "Capture failed. Try again.", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            )
-        }
-    }
-
-    private fun processCapturedImage(filePath: String) {
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                val rawBitmap = BitmapFactory.decodeFile(filePath)
-                    ?: throw Exception("Failed to decode captured image")
-
-                // Auto-detect and crop document
-                val processedBitmap = ImageProcessor.processDocument(rawBitmap)
-
-                // Save to repository
-                val docId = repository.saveDocument(processedBitmap)
-
-                withContext(Dispatchers.Main) {
-                    isCapturing = false
-                    binding.btnCapture.isEnabled = true
-
-                    // Open review screen
-                    val intent = Intent(this@CameraActivity, ReviewActivity::class.java).apply {
-                        putExtra(ReviewActivity.EXTRA_DOCUMENT_ID, docId)
-                        putExtra(ReviewActivity.EXTRA_FROM_CAMERA, true)
-                    }
-                    startActivity(intent)
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Processing failed", e)
-                withContext(Dispatchers.Main) {
-                    isCapturing = false
-                    binding.btnCapture.isEnabled = true
-                    Toast.makeText(this@CameraActivity, "Processing failed: ${e.message}", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
-
-    private fun ImageProxy.toBitmap(): Bitmap? {
-        return try {
-            val yBuffer = planes[0].buffer
-            val uBuffer = planes[1].buffer
-            val vBuffer = planes[2].buffer
-            val ySize = yBuffer.remaining()
-            val uSize = uBuffer.remaining()
-            val vSize = vBuffer.remaining()
-            val nv21 = ByteArray(ySize + uSize + vSize)
-            yBuffer.get(nv21, 0, ySize)
-            vBuffer.get(nv21, ySize, vSize)
-            uBuffer.get(nv21, ySize + vSize, uSize)
-            val yuvImage = YuvImage(nv21, ImageFormat.NV21, width, height, null)
-            val out = ByteArrayOutputStream()
-            yuvImage.compressToJpeg(Rect(0, 0, width, height), 85, out)
-            val bytes = out.toByteArray()
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-        } catch (e: Exception) {
-            null
-        }
-    }
-
     override fun onDestroy() {
         super.onDestroy()
         cameraExecutor.shutdown()
+        scannedFrames.forEach { it.recycle() }
+        scannedFrames.clear()
     }
 }

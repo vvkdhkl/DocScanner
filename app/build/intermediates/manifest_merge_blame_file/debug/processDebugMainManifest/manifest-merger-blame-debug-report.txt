@@ -1,0 +1,324 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.docscanner"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.CAMERA" />
+11-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:4:5-65
+11-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:4:22-62
+12    <uses-permission
+12-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:5:5-6:38
+13        android:name="android.permission.READ_EXTERNAL_STORAGE"
+13-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:5:22-77
+14        android:maxSdkVersion="32" />
+14-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:6:9-35
+15    <uses-permission
+15-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:7:5-8:38
+16        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+16-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:7:22-78
+17        android:maxSdkVersion="28" />
+17-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:8:9-35
+18    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+18-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:9:5-76
+18-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:9:22-73
+19
+20    <uses-feature
+20-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:11:5-84
+21        android:name="android.hardware.camera"
+21-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:11:19-57
+22        android:required="true" />
+22-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:11:58-81
+23    <uses-feature
+23-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:12:5-95
+24        android:name="android.hardware.camera.autofocus"
+24-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:12:19-67
+25        android:required="false" />
+25-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:12:68-92
+26
+27    <queries>
+27-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0d45e4f5c4c260b634b68479cdb7a48d\transformed\jetified-camera-extensions-1.3.1\AndroidManifest.xml:22:5-26:15
+28        <intent>
+28-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0d45e4f5c4c260b634b68479cdb7a48d\transformed\jetified-camera-extensions-1.3.1\AndroidManifest.xml:23:9-25:18
+29            <action android:name="androidx.camera.extensions.action.VENDOR_ACTION" />
+29-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0d45e4f5c4c260b634b68479cdb7a48d\transformed\jetified-camera-extensions-1.3.1\AndroidManifest.xml:24:13-86
+29-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0d45e4f5c4c260b634b68479cdb7a48d\transformed\jetified-camera-extensions-1.3.1\AndroidManifest.xml:24:21-83
+30        </intent>
+31    </queries>
+32
+33    <permission
+33-->[androidx.core:core:1.12.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\d9feebde8810c7fe4b995f32bac608a3\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+34        android:name="com.docscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+34-->[androidx.core:core:1.12.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\d9feebde8810c7fe4b995f32bac608a3\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+35        android:protectionLevel="signature" />
+35-->[androidx.core:core:1.12.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\d9feebde8810c7fe4b995f32bac608a3\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+36
+37    <uses-permission android:name="com.docscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+37-->[androidx.core:core:1.12.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\d9feebde8810c7fe4b995f32bac608a3\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+37-->[androidx.core:core:1.12.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\d9feebde8810c7fe4b995f32bac608a3\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+38    <!-- <uses-sdk android:minSdkVersion="14"/> -->
+39    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+39-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:25:5-79
+39-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:25:22-76
+40    <uses-permission android:name="android.permission.INTERNET" />
+40-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:26:5-67
+40-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:26:22-64
+41
+42    <application
+42-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:14:5-54:19
+43        android:allowBackup="true"
+43-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:15:9-35
+44        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+44-->[androidx.core:core:1.12.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\d9feebde8810c7fe4b995f32bac608a3\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+45        android:debuggable="true"
+46        android:extractNativeLibs="false"
+47        android:icon="@mipmap/ic_launcher"
+47-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:16:9-43
+48        android:label="@string/app_name"
+48-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:17:9-41
+49        android:largeHeap="true"
+49-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:21:9-33
+50        android:roundIcon="@mipmap/ic_launcher_round"
+50-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:18:9-54
+51        android:supportsRtl="true"
+51-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:19:9-35
+52        android:theme="@style/Theme.DocScanner" >
+52-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:20:9-48
+53        <activity
+53-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:23:9-31:20
+54            android:name="com.docscanner.MainActivity"
+54-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:24:13-41
+55            android:exported="true"
+55-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:25:13-36
+56            android:screenOrientation="portrait" >
+56-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:26:13-49
+57            <intent-filter>
+57-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:27:13-30:29
+58                <action android:name="android.intent.action.MAIN" />
+58-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:28:17-69
+58-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:28:25-66
+59
+60                <category android:name="android.intent.category.LAUNCHER" />
+60-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:29:17-77
+60-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:29:27-74
+61            </intent-filter>
+62        </activity>
+63        <activity
+63-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:33:9-37:57
+64            android:name="com.docscanner.CameraActivity"
+64-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:34:13-43
+65            android:exported="false"
+65-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:35:13-37
+66            android:screenOrientation="portrait"
+66-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:36:13-49
+67            android:windowSoftInputMode="stateHidden" />
+67-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:37:13-54
+68        <activity
+68-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:39:9-42:52
+69            android:name="com.docscanner.ReviewActivity"
+69-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:40:13-43
+70            android:exported="false"
+70-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:41:13-37
+71            android:screenOrientation="portrait" />
+71-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:42:13-49
+72
+73        <provider
+74            android:name="androidx.core.content.FileProvider"
+74-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:45:13-62
+75            android:authorities="com.docscanner.fileprovider"
+75-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:46:13-64
+76            android:exported="false"
+76-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:47:13-37
+77            android:grantUriPermissions="true" >
+77-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:48:13-47
+78            <meta-data
+78-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:49:13-51:54
+79                android:name="android.support.FILE_PROVIDER_PATHS"
+79-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:50:17-67
+80                android:resource="@xml/file_paths" />
+80-->C:\Users\Vivek Dhakal\Downloads\DocScanner (1)\DocScanner\app\src\main\AndroidManifest.xml:51:17-51
+81        </provider>
+82
+83        <uses-library
+83-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0d45e4f5c4c260b634b68479cdb7a48d\transformed\jetified-camera-extensions-1.3.1\AndroidManifest.xml:29:9-31:40
+84            android:name="androidx.camera.extensions.impl"
+84-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0d45e4f5c4c260b634b68479cdb7a48d\transformed\jetified-camera-extensions-1.3.1\AndroidManifest.xml:30:13-59
+85            android:required="false" />
+85-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0d45e4f5c4c260b634b68479cdb7a48d\transformed\jetified-camera-extensions-1.3.1\AndroidManifest.xml:31:13-37
+86
+87        <service
+87-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\9b4cb76271ccc42d7131e312cf968274\transformed\jetified-camera-camera2-1.3.1\AndroidManifest.xml:24:9-33:19
+88            android:name="androidx.camera.core.impl.MetadataHolderService"
+88-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\9b4cb76271ccc42d7131e312cf968274\transformed\jetified-camera-camera2-1.3.1\AndroidManifest.xml:25:13-75
+89            android:enabled="false"
+89-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\9b4cb76271ccc42d7131e312cf968274\transformed\jetified-camera-camera2-1.3.1\AndroidManifest.xml:26:13-36
+90            android:exported="false" >
+90-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\9b4cb76271ccc42d7131e312cf968274\transformed\jetified-camera-camera2-1.3.1\AndroidManifest.xml:27:13-37
+91            <meta-data
+91-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\9b4cb76271ccc42d7131e312cf968274\transformed\jetified-camera-camera2-1.3.1\AndroidManifest.xml:30:13-32:89
+92                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+92-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\9b4cb76271ccc42d7131e312cf968274\transformed\jetified-camera-camera2-1.3.1\AndroidManifest.xml:31:17-103
+93                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+93-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\9b4cb76271ccc42d7131e312cf968274\transformed\jetified-camera-camera2-1.3.1\AndroidManifest.xml:32:17-86
+94        </service>
+95        <!--
+96        This activity is an invisible delegate activity to start scanner activity
+97        and receive result, so it's unnecessary to support screen orientation and
+98        we can avoid any side effect from activity recreation in any case.
+99        -->
+100        <activity
+100-->[com.google.android.gms:play-services-mlkit-document-scanner:16.0.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\6d3ea15324efbe1680bee6a9574af2d0\transformed\jetified-play-services-mlkit-document-scanner-16.0.0\AndroidManifest.xml:15:9-21:20
+101            android:name="com.google.mlkit.vision.documentscanner.internal.GmsDocumentScanningDelegateActivity"
+101-->[com.google.android.gms:play-services-mlkit-document-scanner:16.0.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\6d3ea15324efbe1680bee6a9574af2d0\transformed\jetified-play-services-mlkit-document-scanner-16.0.0\AndroidManifest.xml:16:13-112
+102            android:exported="false"
+102-->[com.google.android.gms:play-services-mlkit-document-scanner:16.0.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\6d3ea15324efbe1680bee6a9574af2d0\transformed\jetified-play-services-mlkit-document-scanner-16.0.0\AndroidManifest.xml:17:13-37
+103            android:screenOrientation="portrait"
+103-->[com.google.android.gms:play-services-mlkit-document-scanner:16.0.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\6d3ea15324efbe1680bee6a9574af2d0\transformed\jetified-play-services-mlkit-document-scanner-16.0.0\AndroidManifest.xml:18:13-49
+104            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" >
+104-->[com.google.android.gms:play-services-mlkit-document-scanner:16.0.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\6d3ea15324efbe1680bee6a9574af2d0\transformed\jetified-play-services-mlkit-document-scanner-16.0.0\AndroidManifest.xml:19:13-77
+105        </activity>
+106
+107        <provider
+107-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:9:9-13:38
+108            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+108-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:10:13-78
+109            android:authorities="com.docscanner.mlkitinitprovider"
+109-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:11:13-69
+110            android:exported="false"
+110-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:12:13-37
+111            android:initOrder="99" />
+111-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:13:13-35
+112
+113        <service
+113-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:15:9-23:19
+114            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+114-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:16:13-91
+115            android:directBootAware="true"
+115-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:17:13-43
+116            android:exported="false" >
+116-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:18:13-37
+117            <meta-data
+117-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:20:13-22:85
+118                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+118-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:21:17-120
+119                android:value="com.google.firebase.components.ComponentRegistrar" />
+119-->[com.google.mlkit:common:18.11.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c18a36ee1294d50cdf7423d5e27d3d45\transformed\jetified-common-18.11.0\AndroidManifest.xml:22:17-82
+120        </service>
+121
+122        <activity
+122-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\aa377bdd8f256286ad18c2f1af59954e\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+123            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+123-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\aa377bdd8f256286ad18c2f1af59954e\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+124            android:exported="false"
+124-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\aa377bdd8f256286ad18c2f1af59954e\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+125            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+125-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\aa377bdd8f256286ad18c2f1af59954e\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+126
+127        <meta-data
+127-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c2129baead3b4c0e5c0e95f60e7148fe\transformed\jetified-play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+128            android:name="com.google.android.gms.version"
+128-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c2129baead3b4c0e5c0e95f60e7148fe\transformed\jetified-play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+129            android:value="@integer/google_play_services_version" />
+129-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\c2129baead3b4c0e5c0e95f60e7148fe\transformed\jetified-play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+130
+131        <provider
+131-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\207604a08049a111cf7ff17619f3189f\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+132            android:name="androidx.startup.InitializationProvider"
+132-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\207604a08049a111cf7ff17619f3189f\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+133            android:authorities="com.docscanner.androidx-startup"
+133-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\207604a08049a111cf7ff17619f3189f\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+134            android:exported="false" >
+134-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\207604a08049a111cf7ff17619f3189f\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
+135            <meta-data
+135-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\207604a08049a111cf7ff17619f3189f\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+136                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+136-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\207604a08049a111cf7ff17619f3189f\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+137                android:value="androidx.startup" />
+137-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\207604a08049a111cf7ff17619f3189f\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+138            <meta-data
+138-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\04fa87a46d91d4435c2d7aaeaa50a741\transformed\jetified-lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+139                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+139-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\04fa87a46d91d4435c2d7aaeaa50a741\transformed\jetified-lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+140                android:value="androidx.startup" />
+140-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\04fa87a46d91d4435c2d7aaeaa50a741\transformed\jetified-lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+141            <meta-data
+141-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+142                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+142-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+143                android:value="androidx.startup" />
+143-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+144        </provider>
+145
+146        <service
+146-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:29:9-35:19
+147            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+147-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:30:13-103
+148            android:exported="false" >
+148-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:31:13-37
+149            <meta-data
+149-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:32:13-34:39
+150                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+150-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:33:17-94
+151                android:value="cct" />
+151-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\e4aa8d0e55a3cba4be5b24787afea363\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:34:17-36
+152        </service>
+153        <service
+153-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\65723d988b99a141be59b229998b656a\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:26:9-30:19
+154            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+154-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\65723d988b99a141be59b229998b656a\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:27:13-117
+155            android:exported="false"
+155-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\65723d988b99a141be59b229998b656a\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:28:13-37
+156            android:permission="android.permission.BIND_JOB_SERVICE" >
+156-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\65723d988b99a141be59b229998b656a\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:29:13-69
+157        </service>
+158
+159        <receiver
+159-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\65723d988b99a141be59b229998b656a\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:32:9-34:40
+160            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+160-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\65723d988b99a141be59b229998b656a\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:33:13-132
+161            android:exported="false" />
+161-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\65723d988b99a141be59b229998b656a\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:34:13-37
+162        <receiver
+162-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+163            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+163-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+164            android:directBootAware="false"
+164-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+165            android:enabled="true"
+165-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+166            android:exported="true"
+166-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+167            android:permission="android.permission.DUMP" >
+167-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+168            <intent-filter>
+168-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+169                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+169-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+169-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+170            </intent-filter>
+171            <intent-filter>
+171-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+172                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+172-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+172-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+173            </intent-filter>
+174            <intent-filter>
+174-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+175                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+175-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+175-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+176            </intent-filter>
+177            <intent-filter>
+177-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+178                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+178-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+178-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Vivek Dhakal\.gradle\caches\8.13\transforms\0de9297f637496b7cd05406cda24c0a3\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+179            </intent-filter>
+180        </receiver>
+181    </application>
+182
+183</manifest>

@@ -2,7 +2,6 @@ package com.docscanner
 
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -75,6 +74,9 @@ class ReviewActivity : AppCompatActivity() {
                 btn.isSelected = true
             }
         }
+
+        // Set initial selection
+        binding.btnFilterOriginal.isSelected = true
     }
 
     private fun setupActionButtons() {
@@ -141,11 +143,11 @@ class ReviewActivity : AppCompatActivity() {
         binding.progressBar.visibility = View.VISIBLE
         lifecycleScope.launch(Dispatchers.IO) {
             val bitmap = getProcessedBitmap() ?: return@launch
-            val file = repository.saveBitmapToGallery(bitmap, currentDocument?.name ?: "scan")
+            val uri = repository.saveBitmapToGallery(bitmap, currentDocument?.name ?: "scan")
             withContext(Dispatchers.Main) {
                 binding.progressBar.visibility = View.GONE
-                if (file != null) {
-                    Toast.makeText(this@ReviewActivity, "Saved to Gallery: ${file.name}", Toast.LENGTH_LONG).show()
+                if (uri != null) {
+                    Toast.makeText(this@ReviewActivity, "Saved to Gallery", Toast.LENGTH_LONG).show()
                 } else {
                     Toast.makeText(this@ReviewActivity, "Save failed", Toast.LENGTH_SHORT).show()
                 }

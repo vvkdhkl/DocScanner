@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.docscanner.app-mergeDebugResources-46:/layout/activity_main.xml",
+        "source": "com.docscanner.app-main-49:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.docscanner.app-mergeDebugResources-46:/layout/item_document.xml",
+        "source": "com.docscanner.app-main-49:/layout/item_document.xml"
+    },
+    {
+        "merged": "com.docscanner.app-mergeDebugResources-46:/layout/activity_review.xml",
+        "source": "com.docscanner.app-main-49:/layout/activity_review.xml"
+    },
+    {
+        "merged": "com.docscanner.app-mergeDebugResources-46:/layout/activity_camera.xml",
+        "source": "com.docscanner.app-main-49:/layout/activity_camera.xml"
+    }
+]

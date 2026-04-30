@@ -82,21 +82,34 @@ class DocumentRepository(private val context: Context) {
         writeIndex(emptyList())
     }
 
-    suspend fun saveBitmapToGallery(bitmap: Bitmap, name: String): File? = withContext(Dispatchers.IO) {
-        try {
-            val galleryDir = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-                context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
-            } else {
-                File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "DocScanner")
+    suspend fun saveBitmapToGallery(bitmap: Bitmap, name: String): android.net.Uri? = withContext(Dispatchers.IO) {
+        val resolver = context.contentResolver
+        val contentValues = android.content.ContentValues().apply {
+            put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, "$name.jpg")
+            put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + File.separator + "DocScanner")
+                put(android.provider.MediaStore.MediaColumns.IS_PENDING, 1)
             }
-            galleryDir?.mkdirs()
-            val file = File(galleryDir, "${name}_${System.currentTimeMillis()}.jpg")
-            FileOutputStream(file).use { out ->
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 95, out)
+        }
+
+        val imageUri = resolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues)
+        
+        imageUri?.let { uri ->
+            try {
+                resolver.openOutputStream(uri)?.use { out ->
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 95, out)
+                }
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                    contentValues.clear()
+                    contentValues.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 0)
+                    resolver.update(uri, contentValues, null, null)
+                }
+                uri
+            } catch (e: Exception) {
+                resolver.delete(uri, null, null)
+                null
             }
-            file
-        } catch (e: Exception) {
-            null
         }
     }
 

@@ -10,10 +10,7 @@ object ImageProcessor {
     }
 
     /**
-     * Main document processing pipeline:
-     * 1. Detect document edges
-     * 2. Apply perspective correction / crop
-     * 3. Auto-enhance sharpness
+     * Main document processing pipeline.
      */
     fun processDocument(bitmap: Bitmap): Bitmap {
         val corners = DocumentDetector.detectDocument(bitmap)
@@ -21,17 +18,14 @@ object ImageProcessor {
             val warped = perspectiveCorrect(bitmap, corners)
             autoEnhance(warped)
         } else {
-            // Fallback: just auto-enhance without crop
             autoEnhance(bitmap)
         }
     }
 
     /**
      * Perspective-correct the document using 4-point transform.
-     * Maps the detected quadrilateral to a rectangle.
      */
-    fun perspectiveCorrect(src: Bitmap, corners: Array<android.graphics.PointF>): Bitmap {
-        // Determine output dimensions
+    fun perspectiveCorrect(src: Bitmap, corners: Array<PointF>): Bitmap {
         val tl = corners[0]; val tr = corners[1]
         val br = corners[2]; val bl = corners[3]
 
@@ -44,11 +38,6 @@ object ImageProcessor {
         val maxHeight = maxOf(heightLeft, heightRight).toInt().coerceIn(1, 4096)
 
         val dst = Bitmap.createBitmap(maxWidth, maxHeight, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(dst)
-        canvas.drawColor(Color.WHITE)
-
-        // Use Matrix for approximate perspective (Android doesn't have full perspective matrix in Canvas)
-        // For production, use OpenCV or RenderScript. Here we do a bilinear quad-to-rect mapping.
         val srcPixels = IntArray(src.width * src.height)
         src.getPixels(srcPixels, 0, src.width, 0, 0, src.width, src.height)
         val dstPixels = IntArray(maxWidth * maxHeight)
@@ -57,7 +46,6 @@ object ImageProcessor {
             val t = y.toFloat() / maxHeight
             for (x in 0 until maxWidth) {
                 val s = x.toFloat() / maxWidth
-                // Bilinear interpolation in source space
                 val srcX = (1 - t) * ((1 - s) * tl.x + s * tr.x) + t * ((1 - s) * bl.x + s * br.x)
                 val srcY = (1 - t) * ((1 - s) * tl.y + s * tr.y) + t * ((1 - s) * bl.y + s * br.y)
                 val px = srcX.toInt().coerceIn(0, src.width - 1)
@@ -71,10 +59,23 @@ object ImageProcessor {
     }
 
     /**
-     * Auto-enhance: increase contrast and sharpness for scanned documents.
+     * Balanced auto-enhance: moderate contrast boost and sharpening.
      */
     fun autoEnhance(bitmap: Bitmap): Bitmap {
-        return applySharpen(applyContrastBrightness(bitmap, contrast = 1.2f, brightness = 10f))
+        val contrast = 1.2f
+        val brightness = 10f
+        val bmp = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val cm = ColorMatrix(floatArrayOf(
+            contrast, 0f, 0f, 0f, brightness,
+            0f, contrast, 0f, 0f, brightness,
+            0f, 0f, contrast, 0f, brightness,
+            0f, 0f, 0f, 1f, 0f
+        ))
+        val paint = Paint().apply { colorFilter = ColorMatrixColorFilter(cm) }
+        canvas.drawBitmap(bitmap, 0f, 0f, paint)
+        
+        return applySharpen(bmp)
     }
 
     fun applyFilter(bitmap: Bitmap, filter: Filter, rotationDegrees: Float = 0f): Bitmap {
@@ -112,25 +113,11 @@ object ImageProcessor {
         return out
     }
 
-    private fun applyContrastBrightness(src: Bitmap, contrast: Float, brightness: Float): Bitmap {
-        val bmp = Bitmap.createBitmap(src.width, src.height, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bmp)
-        val cm = ColorMatrix(floatArrayOf(
-            contrast, 0f, 0f, 0f, brightness,
-            0f, contrast, 0f, 0f, brightness,
-            0f, 0f, contrast, 0f, brightness,
-            0f, 0f, 0f, 1f, 0f
-        ))
-        val paint = Paint().apply { colorFilter = ColorMatrixColorFilter(cm) }
-        canvas.drawBitmap(src, 0f, 0f, paint)
-        return bmp
-    }
-
     private fun applySharpen(src: Bitmap): Bitmap {
         val kernel = floatArrayOf(
-            0f, -1f, 0f,
-            -1f, 5f, -1f,
-            0f, -1f, 0f
+            0f, -0.4f, 0f,
+            -0.4f, 2.6f, -0.4f,
+            0f, -0.4f, 0f
         )
         val width = src.width; val height = src.height
         val pixels = IntArray(width * height)
@@ -143,14 +130,15 @@ object ImageProcessor {
                 for (ky in -1..1) for (kx in -1..1) {
                     val px = pixels[(y + ky) * width + (x + kx)]
                     val k = kernel[(ky + 1) * 3 + (kx + 1)]
-                    r += ((px shr 16) and 0xFF) * k
-                    g += ((px shr 8) and 0xFF) * k
-                    b += (px and 0xFF) * k
+                    r += Color.red(px) * k
+                    g += Color.green(px) * k
+                    b += Color.blue(px) * k
                 }
-                out[y * width + x] = (0xFF shl 24) or
-                        (r.toInt().coerceIn(0, 255) shl 16) or
-                        (g.toInt().coerceIn(0, 255) shl 8) or
-                        b.toInt().coerceIn(0, 255)
+                out[y * width + x] = Color.rgb(
+                    r.toInt().coerceIn(0, 255),
+                    g.toInt().coerceIn(0, 255),
+                    b.toInt().coerceIn(0, 255)
+                )
             }
         }
         val result = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
@@ -163,7 +151,7 @@ object ImageProcessor {
         return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
     }
 
-    private fun distance(a: android.graphics.PointF, b: android.graphics.PointF): Float {
+    private fun distance(a: PointF, b: PointF): Float {
         return sqrt((a.x - b.x).pow(2) + (a.y - b.y).pow(2))
     }
 }
